@@ -26,6 +26,17 @@ describe("CSVKit.Reader", function() {
         expect(reader.rows[0]).toEqual(["oneword", "two words", "three words ?"]);
     });
 
+    it("should keep inline newlines in a quoted field", function() {
+        var endings = ["\n", "\r\n", "\r"];
+        for (var i = 0; i < endings.length; i++) {
+            var eol = endings[i];
+            var reader = new CSVKit.Reader();
+            reader.parse('id,note' + eol + '1,"first' + eol + 'second"' + eol + '2,plain');
+
+            expect(reader.rows).toEqual([["1", "first" + eol + "second"], ["2", "plain"]]);
+        }
+    });
+
     it("should handle Unix line endings", function() {
         var reader = new CSVKit.Reader();
         reader.parse('a,b,c\n1,2,3\n4,5,6');
